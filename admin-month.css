@@ -1,0 +1,32 @@
+.sp-month {width:100%;table-layout:fixed;border-collapse:collapse;font:inherit}
+.sp-month caption {font-size:1.5em;font-weight:bold;text-align:start;padding:.5em 0}
+.sp-month td,.sp-month th {vertical-align:top;border:1px solid #aaa;padding:.35em;overflow-wrap:anywhere}
+.sp-month td {height:4em}
+.sp-month-show {font-size:.83em;margin-block:.4em}
+.sp-month-show + .sp-month-show {border-top:1px dotted currentColor}
+.sp-month-nav,.sp-print {margin-block:1em}
+@media(max-width:600px){.show-pickle-schedule.sp-layout-agenda>li{grid-template-columns:1fr;gap:.15em}.sp-month td,.sp-month th{padding:.15em}.sp-month .sp-show-image,.sp-month .sp-calendar-link{display:none}.sp-month-show{font-size:.75em}}
+.sp-day-count,.sp-mobile-agenda{display:none}
+.sp-month {margin:0;line-height:1.32}
+.sp-month .sp-month-show {font-size:.82rem;padding-block:.18em}
+.sp-month .sp-month-show strong {font-weight:600}
+.sp-month .sp-month-show a {color:inherit}
+.sp-schedule .sp-month th {text-align:start;font-size:.85em}
+@media screen and (max-width:700px) {
+ .sp-schedule .sp-month td {height:3.3rem;padding:.15rem;overflow-wrap:normal}
+ .sp-schedule .sp-month th {font-size:.7rem;text-align:center}
+ .sp-month td>time,.sp-day-count {display:block;text-align:center}
+ .sp-day-count {font-variant-numeric:tabular-nums;font-size:.8rem}
+ .sp-day-count span,.sp-month-show {display:none}
+ .sp-mobile-agenda {display:block}
+ .sp-mobile-agenda section {border-bottom:1px solid #bbb;padding:.6em 0;scroll-margin-top:1em}
+ .sp-mobile-agenda h4 {margin:.2rem 0}
+ .sp-day-event {padding:.3rem 0}
+}
+.sp-month-nav label{display:inline-flex;gap:.4em;align-items:center}
+.sp-month-nav{justify-content:center;gap:.6em;margin:.8em auto}
+.sp-month-nav a{font-size:1.35em;padding:.15em .45em}
+.sp-month-nav input.sp-month-choice{width:auto;max-width:65%;padding:.3em;border:0;background:transparent;color:inherit;font-size:1.12em;font-family:inherit;font-weight:600}
+
+.sp-month td>time[aria-current="date"]{display:inline-block;min-width:1.6em;line-height:1.6;text-align:center;border-radius:50%;background:#253248;color:white;font-weight:700;outline:2px solid currentColor}
+@media screen and (min-width:701px){.sp-schedule>.sp-mobile-agenda,.sp-schedule .sp-month .sp-day-count{display:none!important}}

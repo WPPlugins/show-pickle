@@ -1,0 +1,143 @@
+.show-pickle-schedule[class*="sp-layout-"] {
+    display: grid;
+    list-style: none;
+    padding-inline-start: 0;
+    margin-inline: 0;
+}
+.show-pickle-schedule[class*="sp-layout-"] > li {
+    list-style: none;
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.show-pickle-schedule .sp-date { font-variant-numeric: tabular-nums; }
+.show-pickle-schedule.sp-layout-agenda > li {
+    display: grid;
+    grid-template-columns: minmax(6em, 27%) minmax(0, 1fr);
+    gap: 1em;
+    padding-block: .85em;
+    border-block-end: 1px solid currentColor;
+    border-color: color-mix(in srgb, currentColor 25%, transparent);
+}
+.show-pickle-schedule.sp-layout-cards {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16em), 1fr));
+    gap: 1em;
+}
+.show-pickle-schedule.sp-layout-cards > li {
+    padding: 1em;
+    border: 1px solid currentColor;
+    border-color: color-mix(in srgb, currentColor 35%, transparent);
+    border-radius: .35em;
+}
+.sp-layout-cards .sp-date { display: block; margin-block-end: .6em; }
+.show-pickle-schedule.sp-layout-compact > li {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 .6em;
+    padding-block: .24em;
+}
+.sp-layout-compact .sp-show-info { display: contents; }
+.sp-schedule {min-width:0}
+.sp-schedule .sp-show-image {display:block;width:auto;max-width:100%;height:5em;object-fit:contain;margin-bottom:.5em}
+.sp-status {padding:.1em .35em;border:1px solid currentColor;border-radius:.25em;font-size:.85em}
+.sp-canceled,.sp-postponed {color:#872c25;background:#FFFFFF}
+.sp-tba,.sp-tentative {color:#54595F;background:#FFFFFF}
+.sp-confirmed,.sp-rescheduled {color:#204c33;background:#edf7ee}
+@media print {
+
+ body:has(.sp-printing) *:not(:has(.sp-printing)):not(.sp-printing):not(.sp-printing *) {display:none!important}
+ .sp-schedule,.sp-schedule * {background:white!important;color:black!important;box-shadow:none!important}
+}
+.sp-print-title{display:none}
+.sp-schedule[style*="color:#"] a{color:inherit}
+@media print {.sp-print-title{display:block;font-size:13pt;margin:0 0 .18em}.sp-print-title+h2{display:none}}
+
+
+.sp-schedule .sp-layout-agenda > li {padding-block:.5em;grid-template-columns:minmax(6em, 10em) minmax(0,1fr)}
+.sp-schedule .sp-show-info p {margin-block:.25em}
+.sp-schedule .sp-layout-cards {gap:.65em}
+.sp-schedule .sp-layout-cards > li {padding:.7em}
+.sp-schedule .sp-show-image {height:auto;max-height:6em;width:auto}
+.sp-print-title small,.sp-credit {display:block;font-size:.8em;font-weight:normal}
+@media(max-width:600px){.sp-schedule .sp-layout-agenda > li {grid-template-columns:1fr}}
+@media print {
+ .sp-printing .show-pickle-schedule {display:block;margin:0}
+ .sp-printing .show-pickle-schedule > li {padding:.18em 0;line-height:1.25;font-size:10pt}
+ .sp-printing .sp-print-title {font-size:15pt;margin:0 0 .4em}
+ .sp-printing .sp-show-image {max-height:.55in}
+ .sp-printing .sp-credit {display:none}
+}
+@media print { .sp-show-page-link,.sp-art-download {display:none!important} }
+@media print {
+  .sp-printing .sp-layout-agenda > li {display:grid!important;grid-template-columns:1.35in minmax(0,1fr);align-items:baseline;gap:.12in;border-bottom:.45pt solid #b9beb8;break-inside:avoid;padding:4pt 0}
+  .sp-printing .sp-layout-agenda .sp-date {font-size:9pt;font-weight:600}
+  .sp-printing .sp-layout-agenda .sp-show-info p {margin:1pt 0;font-size:9pt}
+  .sp-printing .sp-layout-agenda .sp-show-meta {font-size:9pt}
+  .sp-printing .sp-layout-agenda .sp-show-info {min-height:0}
+  .sp-printing .sp-layout-agenda a {color:inherit!important;text-decoration:none}
+}
+
+.sp-schedule .sp-schedule-tools {display:flex;align-items:center;flex-wrap:wrap;gap:.55rem 1rem}
+.sp-schedule .sp-schedule-tools{margin:1rem 0;padding:.65rem 0;border-block:1px solid color-mix(in srgb,currentColor 20%,transparent);font-size:.9em}
+.sp-schedule-tools :is(a,button){font:inherit;color:inherit;line-height:1.3;text-decoration:none}
+.sp-schedule-tools button{background:transparent;border:1px solid currentColor;border-radius:.35em;padding:.43em .8em;cursor:pointer}
+.sp-schedule-tools a:hover,.sp-show-info a:hover{text-decoration:underline}
+.sp-schedule .sp-show-info strong{font-size:1.11em;line-height:1.24;display:block}
+.sp-schedule .sp-show-info a{color:inherit;text-decoration:none}
+.sp-schedule .sp-show-meta{margin-top:.24em;font-size:.92em}
+.sp-schedule .sp-show-info p{margin:.5em 0 0;line-height:1.5}
+.sp-schedule .sp-layout-compact>li{padding:.5em 0;border-block-end:1px solid color-mix(in srgb,currentColor 17%,transparent);gap:.35em 1em}
+.sp-schedule .sp-layout-compact .sp-show-info{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25em .8em}
+.sp-schedule .sp-layout-compact .sp-show-info p{flex-basis:100%}
+@media print{.sp-schedule-tools{display:none!important}}
+.sp-layout-example{max-width:36rem;background:#fff;padding:1rem;border:1px solid #c9d1cb;border-radius:6px}
+.sp-schedule .sp-schedule-tools{gap:.45rem}
+.sp-schedule .sp-schedule-tools :is(a,button.sp-month-preview){display:inline-flex;gap:.45em;align-items:center;justify-content:center;padding:.47em .8em;margin:0;border:1px solid color-mix(in srgb,currentColor 40%,transparent);border-radius:.4em;background:transparent;color:inherit!important;font-size:.95em;font-family:inherit;font-weight:600;line-height:1.2;text-decoration:none!important;box-shadow:none}
+.sp-schedule-tools :is(a,button)::before{content:"";width:1em;height:1em;background:currentColor;mask:var(--sp-icon) center/contain no-repeat}
+.sp-schedule-tools button{--sp-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Cpath d='M7 8V3h10v5M6 18H3V9h18v9h-3M7 15h10v6H7z'/%3E%3C/svg%3E")}
+.sp-schedule .sp-layout-compact>li{display:grid;grid-template-columns:minmax(6em,17%) minmax(0,1fr);align-items:baseline;column-gap:1rem}
+.sp-schedule .sp-layout-compact .sp-show-info{display:grid;grid-template-columns:minmax(0,1fr) minmax(7em,auto);align-items:baseline}
+.sp-schedule .sp-layout-compact .sp-show-info strong{grid-column:1}
+.sp-schedule .sp-layout-compact .sp-show-meta{grid-column:2;justify-self:end;text-align:end;margin:0;font-variant-numeric:tabular-nums}
+.sp-schedule .sp-layout-compact .sp-show-info p{grid-column:1/-1}
+.sp-schedule .sp-layout-cards .sp-show-image{float:none;display:block;width:100%;max-width:none;height:auto;max-height:none;aspect-ratio:2.5;object-fit:cover;border-radius:.35rem;margin:.4rem 0 .65rem}
+@media(max-width:580px){.sp-schedule .sp-layout-compact>li{grid-template-columns:6em 1fr}.sp-schedule .sp-layout-compact .sp-show-info{display:block}.sp-schedule .sp-layout-compact .sp-show-meta{text-align:start}}
+@media(max-width:600px){.show-pickle-schedule.sp-layout-agenda>li{grid-template-columns:1fr;gap:.15em}}
+@media print{.sp-printing .sp-show-image,.sp-printing img,.sp-printing .sp-credit{display:none!important}.sp-printing li{break-inside:avoid}}
+/* Public profile archives use the surrounding page's type and link palette. */
+ul.sp-profile-directory {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:clamp(.85rem,2vw,1.5rem);
+    padding:0;
+    margin:1.5rem 0;
+    list-style:none;
+}
+ul.sp-profile-directory.sp-directory-cards {
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));
+}
+ul.sp-profile-directory>li {
+    list-style:none;
+    box-sizing:border-box;
+    min-width:0;
+    overflow-wrap:anywhere;
+    padding:1.1rem;
+    margin:0;
+    display:flow-root;
+}
+.sp-profile-directory.sp-directory-line>li {
+    border:1px solid rgba(128,128,128,.38);
+    border-radius:.65rem;
+}
+.sp-profile-directory a.sp-directory-link {display:block;font-size:1.15em;line-height:1.3}
+.sp-profile-directory a.sp-directory-link:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+.sp-profile-directory .sp-directory-link img {display:block;object-fit:contain;width:9rem;height:9rem;max-width:100%;margin:0 auto 1rem}
+.sp-profile-directory.sp-directory-cards>li {text-align:center}
+.sp-profile-directory.sp-directory-list .sp-directory-link img {float:inline-start;width:min(26%,6rem);height:auto;aspect-ratio:1;margin:0 1rem .5rem 0}
+.sp-profile-directory>li p {margin:.6rem 0 0;font-size:.95em;line-height:1.5}
+
+ul.sp-directory-cards .sp-directory-link img.sp-directory-photo {
+    width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:50% 32%;border-radius:.4rem;
+}
+ul.sp-directory-list .sp-directory-link img.sp-directory-photo {object-fit:cover;object-position:50% 32%}

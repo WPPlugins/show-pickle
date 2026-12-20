@@ -1,0 +1,4 @@
+.spickle-map { position: relative; overflow: hidden; height: 240px; width: min(100%, 440px); margin-top: 12px; background: #eee; cursor: crosshair; }
+.spickle-map img { position: absolute; width: 256px; height: 256px; max-width: none; pointer-events: none; }
+.spickle-map::after { content: ""; position: absolute; top: 50%; left: 50%; width: 14px; height: 14px; transform: translate(-50%,-50%); background: #a00; border: 2px solid white; border-radius: 50%; box-shadow: 0 0 0 1px #333; pointer-events: none; }
+.spickle-map-status { display: block; margin-top: .5em; }

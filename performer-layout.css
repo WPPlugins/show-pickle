@@ -1,0 +1,66 @@
+.sp-artist-page {
+    box-sizing:border-box;
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+    padding:clamp(1.25rem,3vw,2.75rem) clamp(1.25rem,3vw,2rem) 3rem;
+    overflow-wrap:anywhere;
+    container-type:inline-size;
+}
+.sp-artist-page .spickle-profile-title {
+    margin:0 auto clamp(1.5rem,3vw,2.5rem);
+    text-align:center;
+    font-size:clamp(2rem,4vw,3.25rem);
+    line-height:1.13;
+    text-wrap:balance;
+}
+.sp-artist-body {display:flex;align-items:center;gap:clamp(2rem,4vw,4rem)}
+.sp-artist-body > * {min-width:0;margin:0}
+.sp-artist-photo {flex:0 1 47%;text-align:center}
+.sp-artist-page .sp-artist-photo img {
+    display:block!important;
+    margin:0 auto;
+    max-width:100%;
+    max-height:clamp(380px,45vw,520px);
+    object-fit:contain;
+}
+.sp-artist-details {
+    flex:1 1 48%;
+    max-width:68ch;
+    font-size:clamp(1rem,1.2vw,1.125rem);
+    line-height:1.7;
+    text-align:left;
+}
+.sp-artist-body > :only-child {flex-basis:100%;margin-inline:auto}
+.sp-artist-details p {margin:0 0 1em;line-height:inherit;font-size:inherit}
+.sp-artist-details p:last-child {margin-bottom:0}
+.sp-artist-details > * + * {margin-top:1rem}
+.sp-artist-logo {text-align:center;line-height:0;margin-bottom:1.5rem}
+.sp-artist-logo img {max-height:130px;object-fit:contain}
+.sp-artist-details .spickle-field-label {font-weight:600}
+.sp-artist-details :is(.sp-artist-website,.sp-artist-listen) {display:inline-block;margin-inline-end:1.4rem}
+.sp-artist-details a {font-weight:600;text-decoration:underline;text-underline-offset:.22em}
+.sp-artist-dates {margin-top:clamp(2rem,4vw,3rem);border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);padding-top:1.5rem}
+.sp-artist-dates h2.spickle-field-label {margin:0 0 1rem;font-size:clamp(1.4rem,2.2vw,2rem);line-height:1.25}
+.sp-artist-dates .sp-schedule .sp-layout-agenda {list-style:none;padding:0;margin:0}
+.sp-artist-dates .sp-schedule .sp-layout-agenda > li {
+    display:grid;grid-template-columns:minmax(8em,20%) 1fr;gap:1rem;align-items:baseline;
+    padding:1rem 0;border-bottom:1px solid color-mix(in srgb,currentColor 16%,transparent);
+}
+.sp-artist-dates .sp-date {font-weight:700}
+.sp-artist-dates .sp-schedule .sp-schedule-tools {border:0;margin:1rem 0 0;padding:0}
+@container (max-width: 740px) {
+    .sp-artist-body {flex-direction:column;gap:1.5rem}
+    .sp-artist-body > * {flex:none;width:100%}
+    .sp-artist-page .sp-artist-photo img {max-height: min(65vh,480px)}
+    .sp-artist-dates .sp-schedule .sp-layout-agenda > li {grid-template-columns:1fr;gap:.25rem}
+}
+
+/* Retain the theme's page heading when it already precedes the performer content. */
+.page-header:has(> h1:not(:empty)) + .entry-content .sp-artist-page > .wp-block-show-pickle-profile-field:has(> .spickle-profile-title),
+.wp-block-post-title:not(:empty) ~ .wp-block-post-content .sp-artist-page > .wp-block-show-pickle-profile-field:has(> .spickle-profile-title) {
+    display:none;
+}
+.page-header:has(> h1:not(:empty)) + .entry-content .sp-artist-page {
+    padding-block-start:0;
+}
